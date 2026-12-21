@@ -166,10 +166,16 @@ async function run() {
         try {
             const res = await axios.get(source.url, { responseType: 'text', headers: { "User-Agent": "Mozilla/5.0" } });
             allEvents.push(...extractEvents(res.data));
-        } catch (e) { 
-            const errorMsg = `❌ Fetch failed: ${source.name} - ${describeFetchFailure(source.name, e)}`;
-            console.error(errorMsg); 
-            scriptErrors.push(errorMsg);
+        } catch (e) {
+    console.error("Network diagnostics:", {
+        code: e.code,
+        status: e.response?.status,
+        cause: e.cause?.code
+    });
+
+    const errorMsg = `❌ Fetch failed: ${source.name} - ${describeFetchFailure(source.name, e)}`;
+    console.error(errorMsg);
+    scriptErrors.push(errorMsg);
         }
     }
 
